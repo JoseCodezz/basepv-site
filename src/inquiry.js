@@ -1,6 +1,6 @@
-// Cloudflare Pages Function: POST /api/inquiry
+// Form handler for POST /api/inquiry (called from src/worker.js)
 // Emails each landing-page inquiry to you through Resend.
-// Set these in Cloudflare Pages → Settings → Variables and Secrets:
+// Set these in the Worker → Settings → Variables and Secrets:
 //   RESEND_API_KEY  (secret)  your Resend API key
 //   LEAD_TO                   where leads go, e.g. you@basepv.com
 //   LEAD_FROM                 a sender on a domain verified in Resend, e.g. "BasePV Leads <leads@basepv.com>"
