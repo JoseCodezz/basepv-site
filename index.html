@@ -1,0 +1,484 @@
+<title>BasePV</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="BasePV films, launches and manages Meta ads for contractors in the Northeast, and builds the site that turns clicks into booked estimates.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: job-site ticket. Concrete ground, one orange accent, a charcoal band for the system, ticket-style inquiry form. */
+:root{
+  --bg:#ECEBE7; --surface:#F8F7F4; --ink:#16171A; --muted:#5C5D5A; --line:#D2CFC7;
+  --accent:#E8622C; --accent-ink:#FFFFFF; --band:#1A1B1E; --band-fg:#ECEBE7; --band-muted:#9C9C97; --band-line:#2E2F33;
+  --display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --body:"Manrope","Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --max:1180px; --r:6px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111214; --surface:#1A1B1E; --ink:#ECEBE7; --muted:#9C9C97; --line:#2C2D31;
+  --accent:#F06E36; --accent-ink:#111214; --band:#0A0A0B; --band-fg:#ECEBE7; --band-muted:#8E8E89; --band-line:#232428; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111214; --surface:#1A1B1E; --ink:#ECEBE7; --muted:#9C9C97; --line:#2C2D31;
+  --accent:#F06E36; --accent-ink:#111214; --band:#0A0A0B; --band-fg:#ECEBE7; --band-muted:#8E8E89; --band-line:#232428; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);font-stretch:112%;font-weight:850;line-height:.98;letter-spacing:-.015em;text-wrap:balance;margin:0}
+.label{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--body);font-weight:700;font-size:15px;text-decoration:none;border-radius:var(--r);padding:14px 20px;border:1.5px solid transparent;cursor:pointer;transition:transform .15s ease,background .15s ease}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-primary:hover{transform:translateY(-1px)}
+.btn-ghost{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn-ghost:hover{background:var(--ink);color:var(--bg)}
+
+/* Header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.wordmark{font-family:var(--display);font-stretch:125%;font-weight:900;font-size:22px;letter-spacing:-.02em;text-decoration:none}
+.wordmark span{color:var(--accent)}
+.nav-links{display:flex;gap:28px;font-weight:600;font-size:14px}
+.nav-links a{text-decoration:none;color:var(--muted)}
+.nav-links a:hover{color:var(--ink)}
+.nav .btn{padding:10px 16px;font-size:14px}
+@media (max-width:760px){.nav-links{display:none}}
+
+/* Hero */
+.hero{padding-block:clamp(48px,8vw,96px) clamp(48px,7vw,88px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(44px,7.4vw,96px)}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.lede{font-size:clamp(17px,1.6vw,20px);color:var(--muted);max-width:52ch;margin:24px 0 32px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr}.portrait{max-width:380px;justify-self:start}}
+
+/* Founder portrait (4:5) */
+.portrait{position:relative;margin:0;width:100%;max-width:100%;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:var(--band);justify-self:end;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.portrait .ph-photo{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:14px;text-align:center;color:var(--band-muted);background:radial-gradient(120% 80% at 50% 30%,#2C2D31,#141517)}
+.portrait .ph-photo b{font-family:var(--display);font-stretch:125%;font-weight:900;font-size:72px;line-height:1;color:var(--accent)}
+.portrait .ph-photo span{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.portrait figcaption{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;background:rgba(17,18,20,.82);backdrop-filter:blur(8px);color:#ECEBE7;border-radius:8px;padding:10px 12px}
+.portrait figcaption b{display:block;font-size:14px;line-height:1.2}
+.portrait figcaption small{font-size:12px;color:#B5B5B0}
+.rec{flex:none;font-family:var(--mono);font-size:10px;letter-spacing:.08em;display:flex;align-items:center;gap:6px;text-transform:uppercase;color:#ECEBE7}
+.rec::before{content:"";width:7px;height:7px;border-radius:50%;background:#E8622C;animation:blink 1.4s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero-phone{margin-top:16px;font-family:var(--mono);font-size:13px;color:var(--muted)}
+
+/* Trades strip */
+.strip{border-block:1px solid var(--line);background:var(--surface)}
+.strip .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;padding-block:18px}
+.trades{display:flex;flex-wrap:wrap;gap:8px 22px;font-family:var(--display);font-stretch:118%;font-weight:800;font-size:clamp(16px,2vw,20px);text-transform:uppercase}
+.trades span:not(:last-child)::after{content:"/";color:var(--accent);margin-left:22px}
+
+/* Section heads */
+section{scroll-margin-top:80px}
+.sec{padding-block:clamp(64px,9vw,120px)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:48px}
+.sec-head h2{font-size:clamp(34px,5vw,60px)}
+.sec-head p{color:var(--muted);max-width:48ch;margin:0}
+@media (max-width:760px){.sec-head{grid-template-columns:1fr}}
+
+/* Work */
+.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.job{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.job-media{position:relative;aspect-ratio:16/10;max-width:100%;overflow:hidden;background:var(--band)}
+.job-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.job-media .ph{position:absolute;inset:0;display:grid;place-items:center;transition:transform .5s ease}
+.job:hover .ph{transform:scale(1.04)}
+.ph-1{background:linear-gradient(160deg,#3E5568,#1E2730)}
+.ph-2{background:linear-gradient(160deg,#2C3A55,#12161F)}
+.ph-3{background:linear-gradient(160deg,#5A4636,#211A15)}
+.ph-4{background:linear-gradient(160deg,#4A4F45,#1B1D19)}
+.play{width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center}
+.play::before{content:"";margin-left:4px;border-left:16px solid #16171A;border-block:10px solid transparent}
+.job-tag{position:absolute;left:12px;top:12px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:var(--accent);color:#fff;padding:4px 8px;border-radius:4px}
+.job-body{display:flex;flex-direction:column;gap:10px;padding:20px 22px 22px;flex:1}
+.job-body h3{font-size:24px;font-stretch:108%}
+.job-body p{margin:0;color:var(--muted);font-size:15px}
+.job-specs{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.job-specs li{list-style:none;font-family:var(--mono);font-size:11px;letter-spacing:.04em;border:1px solid var(--line);border-radius:4px;padding:4px 8px;color:var(--muted)}
+.job-specs{padding-left:0;margin-bottom:0}
+.work{grid-template-columns:repeat(2,minmax(0,1fr))}
+.job.feature.flip{grid-template-columns:minmax(0,1fr) minmax(0,360px)}
+.job.feature.flip .job-media{order:2}
+.browser.site-link{display:block;text-decoration:none;margin-top:4px;max-width:560px}
+.job.feature .browser.site-link:hover{transform:translateY(-3px)}
+.job.feature{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr)}
+.job.feature .job-media{aspect-ratio:9/16;background:#000}
+.job.feature .job-body{justify-content:center;gap:16px;padding:clamp(24px,4vw,56px)}
+.job.feature h3{font-size:clamp(30px,4vw,48px)}
+.job.feature .job-body > p:not(.label){font-size:17px;max-width:52ch}
+.job.feature .job-specs{margin-top:8px}
+.job-media.shot{display:grid;place-items:center;padding:20px 22px 14px;background:radial-gradient(120% 90% at 50% 0%,#3A2E26,#15120F);text-decoration:none}
+.job-media.shot.green{background:radial-gradient(120% 90% at 50% 0%,#2C3A26,#10140E)}
+.browser{width:100%;border-radius:8px;overflow:hidden;background:#0E0F11;box-shadow:0 18px 40px -16px rgba(0,0,0,.7);transition:transform .4s ease}
+.job:hover .browser{transform:translateY(-4px) scale(1.02)}
+.browser-bar{display:flex;align-items:center;gap:5px;padding:7px 10px;background:#232428}
+.browser-bar i{width:7px;height:7px;border-radius:50%;background:#4A4B50}
+.browser-bar span{margin-left:8px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--mono);font-size:10px;color:#A6A6A1;background:#16171A;border-radius:4px;padding:2px 8px}
+.browser img{display:block;width:100%;height:auto}
+.sound{position:absolute;right:12px;bottom:12px;font:600 12px/1 var(--body);color:#fff;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 12px;cursor:pointer;backdrop-filter:blur(6px)}
+.sound[aria-pressed="true"]{background:var(--accent);border-color:var(--accent)}
+@media (max-width:900px){.work{grid-template-columns:1fr}.job.feature,.job.feature.flip{grid-template-columns:1fr}.job.feature.flip .job-media{order:0}.job.feature .job-media{max-width:100%;width:min(100%,380px);justify-self:center;margin-top:16px;border-radius:10px}}
+
+/* System band */
+.band{background:var(--band);color:var(--band-fg)}
+.band .sec-head p,.band .label{color:var(--band-muted)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--band-line)}
+.step{padding:28px 24px 8px 0;border-right:1px solid var(--band-line);min-width:0}
+.step + .step{padding-left:24px}
+.step:last-child{border-right:0}
+.step .num{font-family:var(--display);font-stretch:125%;font-weight:900;font-size:56px;line-height:1;color:var(--accent)}
+.step h3{font-size:22px;margin:18px 0 10px;font-stretch:108%}
+.step p{margin:0;color:var(--band-muted);font-size:15px}
+@media (max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.step{border-right:0;border-bottom:1px solid var(--band-line);padding:24px 16px 24px 0!important}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+
+/* Packages */
+.pkgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pkg{display:flex;flex-direction:column;gap:14px;border:1px solid var(--line);border-radius:10px;padding:26px;background:var(--surface)}
+.pkg.main{border:2px solid var(--accent)}
+.pkg h3{font-size:26px;font-stretch:110%}
+.pkg .for{color:var(--muted);margin:0;font-size:15px}
+.pkg ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:15px}
+.pkg li{display:flex;gap:10px}
+.pkg li::before{content:"";flex:none;width:8px;height:8px;margin-top:8px;background:var(--accent)}
+.pkg .label{color:var(--accent)}
+.pkg .btn{margin-top:auto;justify-content:center}
+@media (max-width:900px){.pkgs{grid-template-columns:1fr}}
+
+/* Why */
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.why blockquote{margin:0;font-family:var(--display);font-stretch:108%;font-weight:800;font-size:clamp(26px,3.4vw,40px);line-height:1.12;text-wrap:balance}
+.why blockquote span{color:var(--accent)}
+.facts{display:grid;gap:0;border-top:1px solid var(--line)}
+.fact{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.fact p{margin:0}
+@media (max-width:760px){.why{grid-template-columns:1fr}.fact{grid-template-columns:1fr;gap:4px}}
+
+/* Contact ticket */
+.contact-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start}
+.contact-grid h2{font-size:clamp(36px,5.4vw,64px)}
+.contact-grid > div > p{color:var(--muted);max-width:44ch}
+.expect{margin:28px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+.expect li{display:flex;gap:12px;align-items:baseline}
+.expect b{font-family:var(--mono);font-size:12px;color:var(--accent);min-width:56px}
+.ticket{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ticket-head{display:flex;justify-content:space-between;gap:12px;padding:14px 22px;border-bottom:1px dashed var(--line);background:var(--bg)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:22px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field.full{grid-column:1/-1}
+.field label{font-size:13px;font-weight:700}
+.field input,.field select,.field textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;width:100%}
+.field textarea{min-height:92px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{font-weight:600;font-size:14px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;background:var(--bg)}
+.chips input:checked + label{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips input:focus-visible + label{outline:2px solid var(--accent);outline-offset:2px}
+form .btn{grid-column:1/-1;justify-content:center;font-size:16px;padding:16px}
+.form-note{grid-column:1/-1;margin:0;font-size:13px;color:var(--muted);text-align:center}
+.done{padding:40px 22px;text-align:center}
+.done h3{font-size:30px;margin-bottom:10px}
+.done p{color:var(--muted);margin:0 auto;max-width:40ch}
+@media (max-width:860px){.contact-grid{grid-template-columns:1fr}}
+@media (max-width:520px){form{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line);padding-block:28px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted)}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+
+<header>
+  <div class="wrap nav">
+    <a class="wordmark" href="#top">Base<span>PV</span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#work">Work</a><a href="#system">How it works</a><a href="#packages">Packages</a><a href="#about">About</a>
+    </nav>
+    <a class="btn btn-primary" href="#book">Book a call</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="label">Hey, I'm Jose · Founder of BasePV</p>
+        <h1>I grew up on roofs. Now I <em>fill contractors' calendars.</em></h1>
+        <p class="lede">I've been on job sites since I was 13, working in my family's roofing business. Today I film video ads on your jobs, run them on Facebook and Instagram to homeowners in your area, and build the site that turns those clicks into booked estimates.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#book">Book a 15-min call with me →</a>
+          <a class="btn btn-ghost" href="#work">See my work</a>
+        </div>
+        <!-- Add your number: <p class="hero-phone">Or call/text <a href="tel:+1XXXXXXXXXX">(XXX) XXX-XXXX</a></p> -->
+        <div class="hero-meta">
+          <span class="label">Serving CT · MA · RI · NH</span>
+          <span class="label">Hablo español</span>
+        </div>
+      </div>
+
+      <!-- Your photo: save it next to this file as jose.jpg (vertical, ~1200x1500). -->
+      <figure class="portrait">
+        <div class="ph-photo" aria-hidden="true"><b>JP</b><span>Your photo goes here</span></div>
+        <img src="jose.jpg" alt="Jose Pomavilla, founder of BasePV" onerror="this.remove()">
+        <figcaption>
+          <div><b>Jose Pomavilla</b><small>Founder · BasePV</small></div>
+          <span class="rec">Taking new clients</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div class="wrap">
+      <div class="trades"><span>Roofing</span><span>Siding</span><span>Gutters</span><span>Restoration</span><span>Carpentry</span></div>
+      <span class="label">Built for the trades</span>
+    </div>
+  </div>
+
+  <section class="sec" id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="label">Selected work</p><h2>Shot on real job sites.</h2></div>
+        <p>Every ad is filmed with the owner and the crew, not stock footage. Every site is live, so click one and see for yourself.</p>
+      </div>
+      <div class="work">
+        <article class="job feature">
+          <div class="job-media">
+            <video class="ad-video" src="kls.mp4" poster="kls-poster.jpg" muted loop playsinline preload="metadata" aria-label="KLS Construction video ad"></video>
+            <span class="job-tag">Video ad</span>
+            <button class="sound" type="button" aria-pressed="false">Sound off</button>
+          </div>
+          <div class="job-body">
+            <p class="label">Featured project</p>
+            <h3>KLS Construction</h3>
+            <p>A 37-second vertical ad for Facebook and Instagram. Manny, the owner, talks straight to homeowners about why KLS does it right, filmed on his real job sites with his crew at work.</p>
+            <p>No actors, no stock footage. One day of filming turned into an ad that looks like the company it's selling.</p>
+            <ul class="job-specs"><li>Roofing</li><li>Cheshire, CT</li><li>9:16 · 37 sec</li><li>Owner on camera</li><li>Captioned</li></ul>
+          </div>
+        </article>
+        <article class="job feature flip">
+          <div class="job-media">
+            <video class="ad-video" src="safehome.mp4" poster="safehome-poster.jpg" muted loop playsinline preload="metadata" aria-label="Safe Home Roofing video ad"></video>
+            <span class="job-tag">Video ad + website</span>
+            <button class="sound" type="button" aria-pressed="false">Sound off</button>
+          </div>
+          <div class="job-body">
+            <p class="label">Full system</p>
+            <h3>Safe Home Roofing</h3>
+            <p>A 25-second ad with the owner speaking straight to homeowners, cut with drone footage of a finished roof. It sends people to a new site I built with a free-estimate form right under the headline.</p>
+            <a class="browser site-link" href="https://safehomeroofs.com" target="_blank" rel="noopener" aria-label="Open safehomeroofs.com in a new tab">
+              <div class="browser-bar"><i></i><i></i><i></i><span>safehomeroofs.com</span></div>
+              <img src="safehome-site.jpg" alt="Safe Home Roofing homepage with drone shot of a roof job and a free estimate form" loading="lazy">
+            </a>
+            <ul class="job-specs"><li>Roofing · Siding</li><li>MA · NH · RI</li><li>9:16 · 25 sec</li><li>Drone + owner</li><li>4.9★ on Google</li></ul>
+          </div>
+        </article>
+        <article class="job">
+          <a class="job-media shot" href="https://imperialconstruction.org" target="_blank" rel="noopener" aria-label="Open imperialconstruction.org in a new tab">
+            <div class="browser">
+              <div class="browser-bar"><i></i><i></i><i></i><span>imperialconstruction.org</span></div>
+              <img src="imperial.jpg" alt="Imperial Construction &amp; Carpentry homepage with a roofing crew at work and a free quote form" loading="lazy">
+            </div>
+            <span class="job-tag">Website</span>
+          </a>
+          <div class="job-body">
+            <h3>Imperial Construction &amp; Carpentry</h3>
+            <p>Designed in Figma and coded from scratch. Crew-at-work hero, a quote form right on the first screen, and every lead emailed straight to the owner.</p>
+            <ul class="job-specs"><li>Roofing · Siding</li><li>Massachusetts</li><li>Live site ↗</li></ul>
+          </div>
+        </article>
+        <article class="job">
+          <a class="job-media shot green" href="https://kellysconstructioncorp.com" target="_blank" rel="noopener" aria-label="Open kellysconstructioncorp.com in a new tab">
+            <div class="browser">
+              <div class="browser-bar"><i></i><i></i><i></i><span>kellysconstructioncorp.com</span></div>
+              <img src="kellys-site.jpg" alt="Kelly's Construction homepage with their branded truck and a free estimate form" loading="lazy">
+            </div>
+            <span class="job-tag">Website + care</span>
+          </a>
+          <div class="job-body">
+            <h3>Kelly's Construction Corp</h3>
+            <p>Their branded truck front and center, certifications up top, and a full estimate form with financing called out. I also run their domain and company email every month.</p>
+            <ul class="job-specs"><li>Roofing · Siding</li><li>MA · RI</li><li>Monthly care</li><li>Live site ↗</li></ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band sec" id="system">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="label">How it works</p><h2>From a day of filming to booked estimates.</h2></div>
+        <p>Most agencies only run the ads. We set up every step, because a lead nobody calls back is money lost.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><h3>We film</h3><p>One visit to a live job. Drone, crew at work, and you explaining why homeowners pick you.</p></div>
+        <div class="step"><div class="num">2</div><h3>We launch</h3><p>Facebook and Instagram ads with a clear offer, aimed at homeowners in the towns you actually serve.</p></div>
+        <div class="step"><div class="num">3</div><h3>You get a text</h3><p>Every lead lands on your phone in seconds with their name, number and what they need.</p></div>
+        <div class="step"><div class="num">4</div><h3>You book it</h3><p>Call back fast, book the estimate. We report your cost per lead and per booked job every month.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="packages">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="label">Packages</p><h2>Pick where you're starting.</h2></div>
+        <p>Every package is month to month after setup. We'll go over pricing on the call based on your trade and area.</p>
+      </div>
+      <div class="pkgs">
+        <div class="pkg">
+          <p class="label">Foundation</p>
+          <h3>Website &amp; Care</h3>
+          <p class="for">For contractors who need a site that looks as good as their work.</p>
+          <ul><li>Custom site built for phones</li><li>Quote form with instant lead alerts</li><li>Domain, hosting and email handled</li><li>Updates whenever you need them</li></ul>
+          <a class="btn btn-ghost" href="#book" data-pkg="Website">Ask about this</a>
+        </div>
+        <div class="pkg main">
+          <p class="label">Most booked</p>
+          <h3>Lead System</h3>
+          <p class="for">For contractors who want a steady flow of estimates every week.</p>
+          <ul><li>Video ad shoot on your job site</li><li>Meta ads managed every week</li><li>Landing page and lead text alerts</li><li>Monthly report: leads, cost, booked jobs</li></ul>
+          <a class="btn btn-primary" href="#book" data-pkg="Lead System">Book a call</a>
+        </div>
+        <div class="pkg">
+          <p class="label">Content</p>
+          <h3>Video &amp; Social</h3>
+          <p class="for">For contractors who want to show up on Facebook and Instagram.</p>
+          <ul><li>Monthly shoot on your jobs</li><li>Short videos edited for Reels</li><li>Team and testimonial posts</li><li>Captions written for you</li></ul>
+          <a class="btn btn-ghost" href="#book" data-pkg="Video">Ask about this</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="about" style="padding-top:0">
+    <div class="wrap why">
+      <div>
+        <p class="label">Why BasePV</p>
+        <blockquote>I've carried shingles up the ladder. I know what a <span>good lead</span> looks like and what a wasted one costs you.</blockquote>
+      </div>
+      <div class="facts">
+        <div class="fact"><span class="label">Background</span><p>On job sites since I was 13, in my family's roofing and restoration business. I still help sell and estimate jobs there.</p></div>
+        <div class="fact"><span class="label">Language</span><p>I work in English and Spanish, with you, your crew and your customers.</p></div>
+        <div class="fact"><span class="label">Area</span><p>Based in Connecticut. Clients across CT, MA, RI and NH.</p></div>
+        <div class="fact"><span class="label">The name</span><p>PV stands for Proven Value. You'll get numbers you can check every month, straight from me.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="book" style="padding-top:0">
+    <div class="wrap contact-grid">
+      <div>
+        <p class="label">Book a call</p>
+        <h2>Let's fill your schedule.</h2>
+        <p>Tell me a little about your company. I'll personally reach out to set up a 15-minute call, no pitch deck required.</p>
+        <ul class="expect">
+          <li><b>Day 1</b><span>I look at your current site, reviews and ads.</span></li>
+          <li><b>Call</b><span>15 minutes on your goals, area and busy season.</span></li>
+          <li><b>Plan</b><span>You get a clear plan and price. No long contract.</span></li>
+        </ul>
+      </div>
+
+      <div class="ticket">
+        <div class="ticket-head"><span class="label">Project inquiry</span><span class="label" id="ticketNo">No. BPV-</span></div>
+        <form id="inquiry" novalidate>
+          <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required placeholder="Manny Lopez"></div>
+          <div class="field"><label for="f-company">Company</label><input id="f-company" name="company" autocomplete="organization" required placeholder="Lopez Roofing LLC"></div>
+          <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required placeholder="(860) 555-0142"></div>
+          <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@company.com"></div>
+          <div class="field"><label for="f-trade">Trade</label>
+            <select id="f-trade" name="trade"><option>Roofing</option><option>Siding</option><option>Gutters</option><option>Restoration</option><option>Carpentry / remodeling</option><option>Other</option></select></div>
+          <div class="field"><label for="f-area">Where you work</label><input id="f-area" name="area" placeholder="Hartford County, CT"></div>
+          <div class="field full"><span style="font-size:13px;font-weight:700">What do you need?</span>
+            <div class="chips" role="group" aria-label="What do you need">
+              <input type="checkbox" id="c-ads" name="need" value="Meta ads" checked><label for="c-ads">More leads (ads)</label>
+              <input type="checkbox" id="c-video" name="need" value="Video"><label for="c-video">Video</label>
+              <input type="checkbox" id="c-site" name="need" value="Website"><label for="c-site">New website</label>
+              <input type="checkbox" id="c-social" name="need" value="Social"><label for="c-social">Social media</label>
+            </div></div>
+          <div class="field full"><label for="f-msg">Anything else?</label><textarea id="f-msg" name="message" placeholder="We do about 6 roofs a month and want 10 by spring."></textarea></div>
+          <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="f-website">Website</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
+          <button class="btn btn-primary" type="submit">Request my call →</button>
+          <p class="form-note" id="formNote">I reply within one business day.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span><b>BasePV</b> · Proven Value · Connecticut</span><span>© <span id="yr">2026</span> BasePV LLC</span></div>
+</footer>
+
+<script>
+(function(){
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  document.getElementById('ticketNo').textContent = 'No. BPV-' + String(Math.floor(1000 + Math.random()*9000));
+
+  // Hover-to-play: set data-video="clip.mp4" on any .job-media to enable.
+  document.querySelectorAll('.job-media').forEach(function(m){
+    var src = m.getAttribute('data-video'); if(!src) return;
+    var v = document.createElement('video');
+    v.src = src; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'metadata';
+    m.prepend(v);
+    m.addEventListener('mouseenter', function(){ v.play().catch(function(){}); });
+    m.addEventListener('mouseleave', function(){ v.pause(); });
+  });
+
+  // Featured ads: play muted while on screen; sound button turns audio on (only one at a time).
+  var vids = Array.prototype.slice.call(document.querySelectorAll('.ad-video'));
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function setSound(v, on){
+    v.muted = !on;
+    var b = v.parentElement.querySelector('.sound');
+    b.setAttribute('aria-pressed', String(on)); b.textContent = on ? 'Sound on' : 'Sound off';
+  }
+  if('IntersectionObserver' in window && !calm){
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){
+      if(e.isIntersecting) e.target.play().catch(function(){}); else e.target.pause();
+    }); }, {threshold:.4});
+    vids.forEach(function(v){ io.observe(v); });
+  }
+  vids.forEach(function(v){
+    v.parentElement.querySelector('.sound').addEventListener('click', function(){
+      var on = v.muted;
+      vids.forEach(function(o){ if(o !== v) setSound(o, false); });
+      setSound(v, on);
+      if(on) v.play().catch(function(){});
+    });
+  });
+
+  // Package buttons pre-select the matching need.
+  var map = {'Website':'c-site','Lead System':'c-ads','Video':'c-video'};
+  document.querySelectorAll('[data-pkg]').forEach(function(b){
+    b.addEventListener('click', function(){ var id = map[b.dataset.pkg]; if(id) document.getElementById(id).checked = true; });
+  });
+
+  // Form: posts to /api/inquiry (wire to a Cloudflare Function + Resend). Shows an honest message if not connected.
+  var form = document.getElementById('inquiry'), note = document.getElementById('formNote');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var missing = ['f-name','f-company','f-phone'].filter(function(id){ return !document.getElementById(id).value.trim(); });
+    if(missing.length){ note.textContent = 'Add your name, company and phone so we can reach you.'; document.getElementById(missing[0]).focus(); return; }
+    var data = Object.fromEntries(new FormData(form));
+    data.need = Array.from(form.querySelectorAll('input[name=need]:checked')).map(function(i){return i.value;});
+    note.textContent = 'Sending…';
+    fetch('/api/inquiry', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data)})
+      .then(function(r){ if(!r.ok) throw 0;
+        form.parentElement.innerHTML = '<div class="done"><h3>Request received.</h3><p>Thanks, ' + data.name.split(' ')[0].replace(/[<>&]/g,'') + '. I’ll call you within one business day to set up your 15 minutes.</p></div>';
+      })
+      .catch(function(){ note.textContent = 'That didn’t go through. Please try again in a minute.'; });
+  });
+})();
+</script>
