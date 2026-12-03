@@ -20,17 +20,16 @@
 <meta name="twitter:image" content="https://basepv.com/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E8622C'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-weight='900' font-size='28' text-anchor='middle' fill='white'%3EPV%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("motion")</script>
 <style>
 /* Layout: job-site ticket. Concrete ground, one orange accent, a charcoal band for the system, ticket-style inquiry form. */
 :root{
   --bg:#ECEBE7; --surface:#F8F7F4; --ink:#16171A; --muted:#5C5D5A; --line:#D2CFC7;
   --accent:#E8622C; --accent-ink:#FFFFFF; --band:#1A1B1E; --band-fg:#ECEBE7; --band-muted:#9C9C97; --band-line:#2E2F33;
-  --display:"Archivo","Arial Narrow",Arial,sans-serif;
-  --body:"Manrope","Helvetica Neue",Arial,sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --display:"Satoshi",system-ui,sans-serif;
+  --body:"Satoshi",system-ui,sans-serif;
   --max:1180px; --r:6px;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
@@ -46,13 +45,14 @@ body{margin:0;overflow-x:hidden}
 img,video{max-width:100%}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+p,li,blockquote{text-wrap:pretty}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .wrap{max-width:var(--max);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-h1,h2,h3{font-family:var(--display);font-stretch:112%;font-weight:850;line-height:.98;letter-spacing:-.015em;text-wrap:balance;margin:0}
-.label{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+.label{font-size:15px;font-weight:500;color:var(--muted)}
 .btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--body);font-weight:700;font-size:15px;text-decoration:none;border-radius:var(--r);padding:14px 20px;border:1.5px solid transparent;cursor:pointer;transition:transform .15s ease,background .15s ease}
 .btn-primary{background:var(--accent);color:var(--accent-ink)}
 .btn-primary:hover{transform:translateY(-1px)}
@@ -62,7 +62,7 @@ h1,h2,h3{font-family:var(--display);font-stretch:112%;font-weight:850;line-heigh
 /* Header */
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
-.wordmark{font-family:var(--display);font-stretch:125%;font-weight:900;font-size:22px;letter-spacing:-.02em;text-decoration:none}
+.wordmark{font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:-.03em;text-decoration:none}
 .wordmark span{color:var(--accent)}
 .nav-links{display:flex;gap:28px;font-weight:600;font-size:14px}
 .nav-links a{text-decoration:none;color:var(--muted)}
@@ -70,116 +70,182 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:co
 .nav .btn{padding:10px 16px;font-size:14px}
 @media (max-width:760px){.nav-links{display:none}}
 
-/* Hero */
-.hero{padding-block:clamp(48px,8vw,96px) clamp(48px,7vw,88px)}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(32px,5vw,72px);align-items:center}
-.hero h1{font-size:clamp(44px,7.4vw,96px)}
-.hero h1 em{font-style:normal;color:var(--accent)}
-.hero p.lede{font-size:clamp(17px,1.6vw,20px);color:var(--muted);max-width:52ch;margin:24px 0 32px}
-.hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
-.hero-meta{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
-@media (max-width:860px){.hero-grid{grid-template-columns:1fr}.portrait{max-width:380px;justify-self:start}}
-
-/* Founder portrait (4:5) */
-.portrait{position:relative;margin:0;width:100%;max-width:100%;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:var(--band);justify-self:end;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
-.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.portrait .ph-photo{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:14px;text-align:center;color:var(--band-muted);background:radial-gradient(120% 80% at 50% 30%,#2C2D31,#141517)}
-.portrait .ph-photo b{font-family:var(--display);font-stretch:125%;font-weight:900;font-size:72px;line-height:1;color:var(--accent)}
-.portrait .ph-photo span{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
-.portrait figcaption{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;background:rgba(17,18,20,.82);backdrop-filter:blur(8px);color:#ECEBE7;border-radius:8px;padding:10px 12px}
-.portrait figcaption b{display:block;font-size:14px;line-height:1.2}
-.portrait figcaption small{font-size:12px;color:#B5B5B0}
-.rec{flex:none;font-family:var(--mono);font-size:10px;letter-spacing:.08em;display:flex;align-items:center;gap:6px;text-transform:uppercase;color:#ECEBE7}
-.rec::before{content:"";width:7px;height:7px;border-radius:50%;background:#E8622C;animation:blink 1.4s steps(2) infinite}
-@keyframes blink{50%{opacity:0}}
-.hero-phone{margin-top:16px;font-family:var(--mono);font-size:13px;color:var(--muted)}
+/* Hero: full-bleed photo held by a sticky frame (Tengile MalaMala), split title lines,
+   job-site pieces from Sundrop, calm arrangement (variation 02), "depth push" scroll motion (variation 01). */
+.hero{position:relative;height:100vh;height:100svh;min-height:640px;color:#F6F2EA;overflow:visible;overflow-x:clip;isolation:isolate;--ease-expo:cubic-bezier(.19,1,.22,1)}
+.hero-cover{position:absolute;inset:auto 0 0 0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.hero-cover-media{width:100%;height:200%;overflow:visible}
+.hero-cover-media>div{position:sticky;top:0;left:0;width:100%;height:50%;overflow:hidden;background:#111214}
+.hero-cover-img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero-cover-media>div::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,12,.62) 0%,rgba(10,10,12,.5) 45%,rgba(10,10,12,.78) 100%)}
+.hero-wall{position:absolute;z-index:1;inset:0;overflow:visible;pointer-events:none}
+.seat{position:absolute;top:var(--y);left:var(--x);transform:translate(-50%,-50%) rotate(var(--r,0deg));translate:var(--sx,0px) var(--sy,0px);opacity:var(--so,1)}
+.seat.turns{transform:translate(-50%,-50%) rotate(calc(var(--r,0deg) + var(--sr,0deg)))}
+.motion .seat{will-change:translate,opacity}
+.seat.cutout img{height:var(--h);width:auto;max-width:none;filter:drop-shadow(0 10px 18px rgba(0,0,0,.28))}
+.seat.site img{width:var(--w);height:auto;max-width:none;border-radius:10px;box-shadow:0 18px 40px -14px rgba(0,0,0,.6);outline:1px solid rgba(255,255,255,.18)}
+.bubble{display:flex;gap:10px;align-items:center;width:300px;padding:10px 14px 10px 10px;border-radius:18px;background:rgba(246,242,234,.94);color:#16171A;box-shadow:0 14px 30px -12px rgba(0,0,0,.45)}
+.bubble i{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#E8622C;color:#fff;font:700 12px/1 var(--display);font-style:normal}
+.bubble div{min-width:0;flex:1}
+.bubble b{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:500;line-height:1.2}
+.bubble b small{font-size:12px;font-weight:400;color:#5C5D5A}
+.bubble span{display:block;font-size:13px;line-height:1.35;color:#3a3b38}
+@keyframes pop{0%{opacity:0;transform:translate(var(--dx,0px),var(--dy,0px)) scale(var(--s0,.3))}30%{opacity:1}100%{opacity:1;transform:translate(0,0) scale(1)}}
+.motion .pop{animation:pop 300ms cubic-bezier(.2,1.25,.4,1) both;animation-delay:var(--d,0s)}
+.motion .pop.pending{animation-play-state:paused}
+.hero-content{position:relative;z-index:5;height:100%;max-width:1440px;margin:0 auto;display:flex;flex-direction:column;justify-content:center;gap:clamp(36px,5vh,56px);padding:72px clamp(20px,4vw,64px) 48px;will-change:transform}
+.hero h1{margin:0 auto;width:fit-content;font-weight:500;font-size:clamp(44px,6.4vw,120px);line-height:.98;letter-spacing:-.035em}
+.hero h1 em{font-style:normal;color:#FF8A57}
+.hero h1 .line{width:100%;text-align:justify;text-align-last:left}
+.hero h1 .line:nth-child(3n+2){text-align:right;text-align-last:right}
+.hero h1 .line:nth-child(3n+3){padding-left:clamp(0px,12vw,12rem)}
+.hero h1 .word{white-space:nowrap;padding-bottom:.08em;overflow:hidden;display:inline-block;vertical-align:top}
+.motion .hero h1 .char{display:inline-block;filter:blur(5px);transform:translateY(100%)}
+.motion.ready .hero h1 .char{filter:none;transform:translateY(0%);transition:filter 1.6s var(--ease-expo),transform 1.6s var(--ease-expo);transition-delay:calc(var(--ci,0) * 50ms)}
+.motion .hero h1:not(.split){visibility:hidden}
+.hero-intro{margin-left:50%;max-width:480px;display:flex;flex-direction:column;gap:14px}
+.hero-intro .who{margin:0;font-size:15px;font-weight:500;color:rgba(246,242,234,.78)}
+.hero-intro .lede{margin:0;font-size:17px;line-height:1.55;color:rgba(246,242,234,.9)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.hero .btn-ghost{border-color:rgba(246,242,234,.7);color:#F6F2EA}
+.hero .btn-ghost:hover{background:#F6F2EA;color:#16171A}
+.hero-intro .small{margin:0;font-size:14px;color:rgba(246,242,234,.72)}
+.motion .appear-scale-in{transform:scale(1.1)}
+.motion.ready .appear-scale-in{transform:scale(1);transition:transform 2s var(--ease-expo)}
+/* Lenis smooth scroll */
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}.lenis [data-lenis-prevent],.lenis [data-lenis-prevent-wheel],.lenis [data-lenis-prevent-touch]{overscroll-behavior:contain}.lenis.lenis-smooth iframe{pointer-events:none}.lenis.lenis-autoToggle{transition-property:overflow;transition-duration:1ms;transition-behavior:allow-discrete}
+/* Everything after the hero rises over its sticky photo */
+.hero ~ *{position:relative;z-index:2;background:var(--bg)}
+.hero ~ .strip{background:var(--surface)}
+.hero ~ .band{background:var(--band)}
+@media (max-width:1023px){
+  .seat{top:var(--my,var(--y));left:var(--mx,var(--x))}
+  .seat.desktop-only{display:none}
+  .seat.cutout img{height:var(--mh,var(--h))}
+  .seat.site img{width:var(--mw,var(--w))}
+  .hero{height:auto;min-height:100svh}
+  .hero-content{justify-content:flex-start;padding:176px 20px 48px;gap:28px}
+  .hero h1{width:100%;font-size:clamp(38px,10.5vw,58px);line-height:1.02}
+  .hero h1 .line,.hero h1 .line:nth-child(3n+2){text-align:left;text-align-last:left}
+  .hero h1 .line:nth-child(3n+3){padding-left:0}
+  .hero-intro{margin-left:0}
+  .hero-intro .lede{font-size:16px}
+}
 
 /* Trades strip */
 .strip{border-block:1px solid var(--line);background:var(--surface)}
 .strip .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;padding-block:18px}
-.trades{display:flex;flex-wrap:wrap;gap:8px 22px;font-family:var(--display);font-stretch:118%;font-weight:800;font-size:clamp(16px,2vw,20px);text-transform:uppercase}
+.trades{display:flex;flex-wrap:wrap;gap:8px 22px;font-family:var(--display);font-weight:500;font-size:clamp(17px,2vw,20px);letter-spacing:-.015em}
 .trades span:not(:last-child)::after{content:"/";color:var(--accent);margin-left:22px}
 
 /* Section heads */
 section{scroll-margin-top:80px}
 .sec{padding-block:clamp(64px,9vw,120px)}
 .sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:48px}
-.sec-head h2{font-size:clamp(34px,5vw,60px)}
+.sec-head h2{font-size:clamp(34px,4.6vw,56px);letter-spacing:-.03em}
 .sec-head p{color:var(--muted);max-width:48ch;margin:0}
 @media (max-width:760px){.sec-head{grid-template-columns:1fr}}
 
-/* Work */
-.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.job{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.job-media{position:relative;aspect-ratio:16/10;max-width:100%;overflow:hidden;background:var(--band)}
-.job-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.job-media .ph{position:absolute;inset:0;display:grid;place-items:center;transition:transform .5s ease}
-.job:hover .ph{transform:scale(1.04)}
-.ph-1{background:linear-gradient(160deg,#3E5568,#1E2730)}
-.ph-2{background:linear-gradient(160deg,#2C3A55,#12161F)}
-.ph-3{background:linear-gradient(160deg,#5A4636,#211A15)}
-.ph-4{background:linear-gradient(160deg,#4A4F45,#1B1D19)}
-.play{width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center}
-.play::before{content:"";margin-left:4px;border-left:16px solid #16171A;border-block:10px solid transparent}
-.job-tag{position:absolute;left:12px;top:12px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:var(--accent);color:#fff;padding:4px 8px;border-radius:4px}
-.job-body{display:flex;flex-direction:column;gap:10px;padding:20px 22px 22px;flex:1}
-.job-body h3{font-size:24px;font-stretch:108%}
-.job-body p{margin:0;color:var(--muted);font-size:15px}
-.job-specs{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
-.job-specs li{list-style:none;font-family:var(--mono);font-size:11px;letter-spacing:.04em;border:1px solid var(--line);border-radius:4px;padding:4px 8px;color:var(--muted)}
-.job-specs{padding-left:0;margin-bottom:0}
-.work{grid-template-columns:repeat(2,minmax(0,1fr))}
-.job.feature.flip{grid-template-columns:minmax(0,1fr) minmax(0,360px)}
-.job.feature.flip .job-media{order:2}
-.browser.site-link{display:block;text-decoration:none;margin-top:4px;max-width:560px}
-.job.feature .browser.site-link:hover{transform:translateY(-3px)}
-.job.feature{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr)}
-.job.feature .job-media{aspect-ratio:9/16;background:#000}
-.job.feature .job-body{justify-content:center;gap:16px;padding:clamp(24px,4vw,56px)}
-.job.feature h3{font-size:clamp(30px,4vw,48px)}
-.job.feature .job-body > p:not(.label){font-size:17px;max-width:52ch}
-.job.feature .job-specs{margin-top:8px}
-.job-media.shot{display:grid;place-items:center;padding:20px 22px 14px;background:radial-gradient(120% 90% at 50% 0%,#3A2E26,#15120F);text-decoration:none}
-.job-media.shot.green{background:radial-gradient(120% 90% at 50% 0%,#2C3A26,#10140E)}
-.browser{width:100%;border-radius:8px;overflow:hidden;background:#0E0F11;box-shadow:0 18px 40px -16px rgba(0,0,0,.7);transition:transform .4s ease}
-.job:hover .browser{transform:translateY(-4px) scale(1.02)}
-.browser-bar{display:flex;align-items:center;gap:5px;padding:7px 10px;background:#232428}
-.browser-bar i{width:7px;height:7px;border-radius:50%;background:#4A4B50}
-.browser-bar span{margin-left:8px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--mono);font-size:10px;color:#A6A6A1;background:#16171A;border-radius:4px;padding:2px 8px}
-.browser img{display:block;width:100%;height:auto}
-.sound{position:absolute;right:12px;bottom:12px;font:600 12px/1 var(--body);color:#fff;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 12px;cursor:pointer;backdrop-filter:blur(6px)}
-.sound[aria-pressed="true"]{background:var(--accent);border-color:var(--accent)}
-@media (max-width:900px){.work{grid-template-columns:1fr}.job.feature,.job.feature.flip{grid-template-columns:1fr}.job.feature.flip .job-media{order:0}.job.feature .job-media{max-width:100%;width:min(100%,380px);justify-self:center;margin-top:16px;border-radius:10px}}
+/* Work: Animus Studios layout (media left, details right, one project at a time) with RAYRAYlab's
+   pinned WebGL panels, in the "Depth deck" motion. Phones and no-WebGL get one project after another. */
+#work{position:relative;background:#111214;color:#ECEBE7;--muted-w:#9C9C97}
+#work .work-head{max-width:1180px;margin:0 auto;padding:clamp(64px,9vw,120px) 20px 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+#work .work-head h2{margin:0;font-size:clamp(34px,4.6vw,56px);line-height:1.05;letter-spacing:-.03em}
+#work .work-head p{margin:0;color:var(--muted-w);max-width:48ch}
+#work .stage{position:relative;height:100vh;overflow:hidden;display:none}
+.work-gl #work .stage{display:block}
+.work-gl #work .list{display:none}
+#work .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#work .hit{position:absolute;z-index:3;cursor:pointer}
+#work .panel{position:absolute;z-index:4;left:54%;top:50%;transform:translateY(-50%);width:min(440px,36vw)}
+#work .panel-inner{opacity:0;transform:translateY(10rem);transition:opacity .2s linear,transform .3s cubic-bezier(.6,.04,.98,.335)}
+#work .panel-inner.in{opacity:1;transform:translateY(0);transition:opacity .3s linear,transform .5s cubic-bezier(.075,.82,.165,1)}
+#work .panel-inner.in.fade{opacity:0;transform:none;transition:opacity .12s linear}
+#work .kind{margin:0 0 14px;font-size:14px;font-weight:500;color:var(--accent)}
+#work h3{margin:0 0 18px;font-size:clamp(30px,3.4vw,52px);line-height:1.04;letter-spacing:-.03em}
+#work p.desc{margin:0 0 18px;color:#C9C9C4;font-size:15px}
+#work .specs{margin:0 0 22px;padding:0;list-style:none;display:flex;flex-wrap:wrap;color:var(--muted-w);font-size:14px}
+#work .specs li:not(:last-child)::after{content:"·";margin:0 8px}
+#work .acts{display:flex;gap:10px;flex-wrap:wrap}
+#work .act{display:inline-flex;align-items:center;gap:8px;font:500 14px/1 var(--body);color:#ECEBE7;background:transparent;border:1.5px solid rgba(236,235,231,.6);border-radius:6px;padding:12px 16px;cursor:pointer;text-decoration:none}
+#work .act:hover{background:#ECEBE7;color:#111214}
+#work .act[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+#work .count{position:absolute;z-index:4;right:30px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--muted-w);opacity:0;font-variant-numeric:tabular-nums}
+#work .rail{position:absolute;z-index:4;left:50%;bottom:28px;transform:translate(-50%,100px);display:flex}
+#work .rail button{position:relative;width:30px;height:44px;padding:0;border:0;background:none;cursor:pointer}
+#work .rail img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);opacity:.7;display:block}
+#work .rail button:hover img,#work .rail button.active img{filter:none;opacity:1}
+#work .rail .box{position:absolute;left:0;top:-3px;width:30px;height:50px;border:1px solid #ECEBE7;pointer-events:none}
+#work .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#work .list{padding:0 20px 72px;max-width:1080px;margin:0 auto}
+#work .item{margin:0 0 64px;opacity:0;transform:translateY(10rem);transition:opacity .2s linear,transform .3s cubic-bezier(.6,.04,.98,.335)}
+#work .item.in{opacity:1;transform:none;transition:opacity .3s linear,transform .5s cubic-bezier(.075,.82,.165,1)}
+.no-io #work .item{opacity:1;transform:none}
+#work .item .media{position:relative;border-radius:12px;overflow:hidden;background:#000;margin-bottom:20px}
+#work .item video,#work .item img{display:block;width:100%;height:auto}
+#work .item .media.v{max-width:420px}
+#work .item h3{font-size:28px;margin-bottom:12px}
+#work .sound{position:absolute;right:12px;bottom:12px;font:500 12px/1 var(--body);color:#fff;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 12px;cursor:pointer}
+#work .sound[aria-pressed="true"]{background:var(--accent);border-color:var(--accent)}
+@media (max-width:900px){
+  #work .work-head{grid-template-columns:1fr;padding-bottom:32px}
+  #work .list{padding:0 16px 72px}
+  #work .item .media.v{max-width:none}
+  #work .item .media.v video{max-height:82svh;object-fit:cover;aspect-ratio:9/16}
+}
 
-/* System band */
+/* How it works: Vooban's dial. A light heading strip, then a dark panel that opens from a rounded
+   card to full screen and holds while a canvas dial draws in and an orange arc sweeps around it,
+   swapping the four steps in the middle. Track shortened to 250vh. */
+.how-head{background:var(--bg);max-width:1180px;margin:0 auto;padding:clamp(80px,11vw,140px) 20px clamp(40px,6vw,64px)}
+.how-head h2{font-size:clamp(34px,4.6vw,56px);line-height:1.05;letter-spacing:-.03em;max-width:16ch}
+.how-track{position:relative;height:250vh;background:var(--bg)}
+.how-sticky{position:sticky;top:0;height:100vh;overflow:hidden}
+.how-panel{position:absolute;inset:0;background:var(--band);color:var(--band-fg);
+  clip-path:inset(calc(var(--m,0) * 14vh) calc(var(--m,0) * 18vw) round calc(var(--m,0) * 16px));
+  transform:translate3d(0,calc(var(--m,0) * 4vh),0)}
+.how-panel canvas{position:absolute;inset:0;width:100%;height:100%}
+.how-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(380px,82vw);text-align:center}
+.how-count{display:inline-block;height:26px;overflow:hidden;border-radius:999px;background:var(--band-fg);color:var(--band);font-size:13px;font-weight:500;line-height:26px;padding:0 10px;margin-bottom:22px;font-variant-numeric:tabular-nums}
+.how-count span{display:block}
+.how-texts{position:relative;min-height:220px;margin:0;padding:0;list-style:none}
+.how-text{position:absolute;inset:0 0 auto 0}
+.motion .how-text h3,.motion .how-text p{opacity:0}
+.motion .how-text:first-child h3,.motion .how-text:first-child p{opacity:1}
+.how-text h3{font-size:clamp(30px,3.2vw,40px);line-height:1.08;letter-spacing:-.025em;margin-bottom:20px}
+.how-text p{margin:0;font-size:15px;color:#D6D6D1}
+.how-aside{position:absolute;right:clamp(20px,6vw,80px);bottom:clamp(24px,5vh,48px);width:min(300px,40vw);font-size:15px;margin:0}
+/* No motion: a plain list of the four steps on the dark panel */
+html:not(.motion) .how-track{height:auto}
+html:not(.motion) .how-sticky{position:static;height:auto}
+html:not(.motion) .how-panel{position:static;clip-path:none;transform:none;padding:64px 20px}
+html:not(.motion) .how-panel canvas,html:not(.motion) .how-count{display:none}
+html:not(.motion) .how-center{position:static;transform:none;margin:0 auto;text-align:left}
+html:not(.motion) .how-texts{min-height:0}
+html:not(.motion) .how-text{position:static;margin-bottom:32px}
+html:not(.motion) .how-aside{position:static;width:auto;max-width:380px;margin:0 auto}
+@media (max-width:767px){.how-aside{display:none}.how-texts{min-height:240px}}
+
 .band{background:var(--band);color:var(--band-fg)}
 .band .sec-head p,.band .label{color:var(--band-muted)}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--band-line)}
-.step{padding:28px 24px 8px 0;border-right:1px solid var(--band-line);min-width:0}
-.step + .step{padding-left:24px}
-.step:last-child{border-right:0}
-.step .num{font-family:var(--display);font-stretch:125%;font-weight:900;font-size:56px;line-height:1;color:var(--accent)}
-.step h3{font-size:22px;margin:18px 0 10px;font-stretch:108%}
-.step p{margin:0;color:var(--band-muted);font-size:15px}
-@media (max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.step{border-right:0;border-bottom:1px solid var(--band-line);padding:24px 16px 24px 0!important}}
-@media (max-width:520px){.steps{grid-template-columns:1fr}}
 
 /* Packages */
 .pkgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .pkg{display:flex;flex-direction:column;gap:14px;border:1px solid var(--line);border-radius:10px;padding:26px;background:var(--surface)}
 .pkg.main{border:2px solid var(--accent)}
-.pkg h3{font-size:26px;font-stretch:110%}
+.pkg h3{font-size:22px;letter-spacing:-.015em}
 .pkg .for{color:var(--muted);margin:0;font-size:15px}
 .pkg ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:15px}
 .pkg li{display:flex;gap:10px}
 .pkg li::before{content:"";flex:none;width:8px;height:8px;margin-top:8px;background:var(--accent)}
-.pkg .label{color:var(--accent)}
+.pkg .label{color:var(--accent);font-size:14px}
 .pkg .btn{margin-top:auto;justify-content:center}
 @media (max-width:900px){.pkgs{grid-template-columns:1fr}}
 
 /* Why */
 .why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
-.why blockquote{margin:0;font-family:var(--display);font-stretch:108%;font-weight:800;font-size:clamp(26px,3.4vw,40px);line-height:1.12;text-wrap:balance}
+.why blockquote{margin:12px 0 0;font-family:var(--display);font-weight:400;font-size:clamp(24px,3vw,34px);line-height:1.25;letter-spacing:-.02em;text-wrap:balance}
 .why blockquote span{color:var(--accent)}
 .facts{display:grid;gap:0;border-top:1px solid var(--line)}
 .fact{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
@@ -188,17 +254,17 @@ section{scroll-margin-top:80px}
 
 /* Contact ticket */
 .contact-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start}
-.contact-grid h2{font-size:clamp(36px,5.4vw,64px)}
+.contact-grid h2{font-size:clamp(34px,4.6vw,56px);letter-spacing:-.03em}
 .contact-grid > div > p{color:var(--muted);max-width:44ch}
 .expect{margin:28px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
 .expect li{display:flex;gap:12px;align-items:baseline}
-.expect b{font-family:var(--mono);font-size:12px;color:var(--accent);min-width:56px}
+.expect b{font-weight:500;font-size:15px;color:var(--accent);min-width:56px}
 .ticket{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.ticket-head{display:flex;justify-content:space-between;gap:12px;padding:14px 22px;border-bottom:1px dashed var(--line);background:var(--bg)}
+.ticket-head{display:flex;gap:12px;padding:14px 22px;border-bottom:1px dashed var(--line);background:var(--bg)}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:22px}
 .field{display:flex;flex-direction:column;gap:6px;min-width:0}
 .field.full{grid-column:1/-1}
-.field label{font-size:13px;font-weight:700}
+.field label{font-size:14px;font-weight:500}
 .field input,.field select,.field textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;width:100%}
 .field textarea{min-height:92px;resize:vertical}
 .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
@@ -211,7 +277,7 @@ form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding
 form .btn{grid-column:1/-1;justify-content:center;font-size:16px;padding:16px}
 .form-note{grid-column:1/-1;margin:0;font-size:13px;color:var(--muted);text-align:center}
 .done{padding:40px 22px;text-align:center}
-.done h3{font-size:30px;margin-bottom:10px}
+.done h3{font-size:22px;margin-bottom:10px}
 .done p{color:var(--muted);margin:0 auto;max-width:40ch}
 @media (max-width:860px){.contact-grid{grid-template-columns:1fr}}
 @media (max-width:520px){form{grid-template-columns:1fr}}
@@ -219,7 +285,7 @@ form .btn{grid-column:1/-1;justify-content:center;font-size:16px;padding:16px}
 footer{border-top:1px solid var(--line);padding-block:28px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted)}
 
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.seat{translate:none!important;opacity:1!important}}
 </style>
 </head>
 <body>
@@ -235,32 +301,22 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 </header>
 
 <main id="top">
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="label">Hey, I'm Jose · Founder of BasePV</p>
-        <h1>I grew up on roofs. Now I <em>fill contractors' calendars.</em></h1>
+  <section class="hero" id="hero">
+    <div class="hero-cover"><div class="hero-cover-media"><div><img class="hero-cover-img appear-scale-in" src="jose.jpg" alt="Jose Pomavilla, founder of BasePV" fetchpriority="high"></div></div></div>
+    <div class="hero-wall" aria-hidden="true">
+      <div class="seat bubble-seat desktop-only" data-i="1" style="--x:19%;--y:12%;--r:-2deg"><div class="bubble pop" style="--d:0.15s;--dx:43.4px;--dy:30.4px"><i>PV</i><div><b>New lead<small>now</small></b><span>Roof replacement · Cheshire, CT. Wants an estimate this week.</span></div></div></div>
+      <div class="seat site turns" data-i="2" style="--x:82%;--y:13%;--r:4deg;--w:210px;--mx:74%;--my:76px;--mw:130px"><img class="pop pending" style="--d:0.20s;--dx:-44.8px;--dy:29.6px" src="media/hero/site-imperial.webp" alt="" width="420" height="207" decoding="async"></div>
+      <div class="seat cutout" data-i="3" style="--x:93%;--y:66%;--r:4deg;--h:200px;--mx:20%;--my:84px;--mh:96px"><img class="pop pending" style="--d:0.25s;--dx:-60.2px;--dy:-12.8px" src="media/hero/cut-sh-point.webp" alt="" decoding="async"></div>
+      <div class="seat cutout desktop-only" data-i="4" style="--x:8%;--y:74%;--r:-5deg;--h:200px"><img class="pop pending" style="--d:0.30s;--dx:58.8px;--dy:-19.2px" src="media/hero/cut-manny-roof.webp" alt="" decoding="async"></div>
+    </div>
+    <div class="hero-content">
+      <h1 aria-label="I grew up on roofs. Now I fill contractors' calendars.">I grew up on roofs.<br>Now I <em>fill</em><br><em>contractors' calendars.</em></h1>
+      <div class="hero-intro">
+        <p class="who">Hey, I'm Jose · Founder of BasePV</p>
         <p class="lede">I've been on job sites since I was 13, working in my family's roofing business. Today I film video ads on your jobs, run them on Facebook and Instagram to homeowners in your area, and build the site that turns those clicks into booked estimates.</p>
-        <div class="hero-ctas">
-          <a class="btn btn-primary" href="#book">Book a 15-min call with me →</a>
-          <a class="btn btn-ghost" href="#work">See my work</a>
-        </div>
-        <p class="hero-phone">Or call/text me <a href="tel:+17744414289">(774) 441-4289</a></p>
-        <div class="hero-meta">
-          <span class="label">Serving CT · MA · RI · NH</span>
-          <span class="label">Hablo español</span>
-        </div>
+        <div class="hero-ctas"><a class="btn btn-primary" href="#book">Book a 15-min call with me →</a><a class="btn btn-ghost" href="#work">See my work</a></div>
+        <p class="small">Or call/text me <a href="tel:+17744414289">(774) 441-4289</a> · Serving CT · MA · RI · NH · Hablo español</p>
       </div>
-
-      <!-- Your photo: save it next to this file as jose.jpg (vertical, ~1200x1500). -->
-      <figure class="portrait">
-        <div class="ph-photo" aria-hidden="true"><b>JP</b><span>Your photo goes here</span></div>
-        <img src="jose.jpg" alt="Jose Pomavilla, founder of BasePV" onerror="this.remove()">
-        <figcaption>
-          <div><b>Jose Pomavilla</b><small>Founder · BasePV</small></div>
-          <span class="rec">Taking new clients</span>
-        </figcaption>
-      </figure>
     </div>
   </section>
 
@@ -271,95 +327,61 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     </div>
   </div>
 
-  <section class="sec" id="work">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><p class="label">Selected work</p><h2>Shot on real job sites.</h2></div>
-        <p>Every ad is filmed with the owner and the crew, not stock footage. Every site is live, so click one and see for yourself.</p>
-      </div>
-      <div class="work">
-        <article class="job feature">
-          <div class="job-media">
-            <video class="ad-video" src="kls.mp4" poster="kls-poster.jpg" muted loop playsinline preload="metadata" aria-label="KLS Construction video ad"></video>
-            <span class="job-tag">Video ad</span>
-            <button class="sound" type="button" aria-pressed="false">Sound off</button>
-          </div>
-          <div class="job-body">
-            <p class="label">Featured project</p>
-            <h3>KLS Construction</h3>
-            <p>A 37-second vertical ad for Facebook and Instagram. Manny, the owner, talks straight to homeowners about why KLS does it right, filmed on his real job sites with his crew at work.</p>
-            <p>No actors, no stock footage. One day of filming turned into an ad that looks like the company it's selling.</p>
-            <ul class="job-specs"><li>Roofing</li><li>Cheshire, CT</li><li>9:16 · 37 sec</li><li>Owner on camera</li><li>Captioned</li></ul>
-          </div>
+  <section class="work" id="work">
+    <div class="work-head"><h2>Shot on real job sites.</h2><p>Every ad is filmed with the owner and the crew, not stock footage. Every site is live, so click one and see for yourself.</p></div>
+    <div class="stage" aria-hidden="true">
+      <div class="hit"></div>
+      <div class="panel"><div class="panel-inner"></div></div>
+      <div class="count">(0<span class="n">1</span>/04)</div>
+      <div class="rail"><span class="box"></span><button type="button" aria-label="Show KLS Construction"><img src="kls-poster.jpg" alt=""></button><button type="button" aria-label="Show Safe Home Roofing"><img src="safehome-poster.jpg" alt=""></button><button type="button" aria-label="Show Imperial Construction &amp; Carpentry"><img src="imperial.jpg" alt=""></button><button type="button" aria-label="Show Kelly&#x27;s Construction Corp"><img src="kellys-site.jpg" alt=""></button></div>
+      <video class="sr" src="kls.mp4" muted loop playsinline preload="none"></video><video class="sr" src="safehome.mp4" muted loop playsinline preload="none"></video>
+    </div>
+    <div class="list">
+        <article class="item" data-i="0" data-kind="Video ad" data-size="720x1280">
+          <div class="media v"><video src="kls.mp4" poster="kls-poster.jpg" muted loop playsinline preload="metadata" aria-label="KLS Construction video ad"></video><button class="sound" type="button" aria-pressed="false">Sound off</button></div>
+          <p class="kind">Video ad</p><h3>KLS Construction</h3><p class="desc">A 37-second vertical ad for Facebook and Instagram. Manny, the owner, talks straight to homeowners about why KLS does it right, filmed on his real job sites with his crew at work. No actors, no stock footage.</p>
+          <ul class="specs"><li>Roofing</li><li>Cheshire, CT</li><li>9:16 · 37 sec</li><li>Owner on camera</li><li>Captioned</li></ul>
+          
         </article>
-        <article class="job feature flip">
-          <div class="job-media">
-            <video class="ad-video" src="safehome.mp4" poster="safehome-poster.jpg" muted loop playsinline preload="metadata" aria-label="Safe Home Roofing video ad"></video>
-            <span class="job-tag">Video ad + website</span>
-            <button class="sound" type="button" aria-pressed="false">Sound off</button>
-          </div>
-          <div class="job-body">
-            <p class="label">Full system</p>
-            <h3>Safe Home Roofing</h3>
-            <p>A 25-second ad with the owner speaking straight to homeowners, cut with drone footage of a finished roof. It sends people to a new site I built with a free-estimate form right under the headline.</p>
-            <a class="browser site-link" href="https://safehomeroofs.com" target="_blank" rel="noopener" aria-label="Open safehomeroofs.com in a new tab">
-              <div class="browser-bar"><i></i><i></i><i></i><span>safehomeroofs.com</span></div>
-              <img src="safehome-site.jpg" alt="Safe Home Roofing homepage with drone shot of a roof job and a free estimate form" loading="lazy">
-            </a>
-            <ul class="job-specs"><li>Roofing · Siding</li><li>MA · NH · RI</li><li>9:16 · 25 sec</li><li>Drone + owner</li><li>4.9★ on Google</li></ul>
-          </div>
+        <article class="item" data-i="1" data-kind="Video ad + website" data-size="720x1280" data-url="https://safehomeroofs.com">
+          <div class="media v"><video src="safehome.mp4" poster="safehome-poster.jpg" muted loop playsinline preload="metadata" aria-label="Safe Home Roofing video ad"></video><button class="sound" type="button" aria-pressed="false">Sound off</button></div>
+          <p class="kind">Video ad + website</p><h3>Safe Home Roofing</h3><p class="desc">A 25-second ad with the owner speaking straight to homeowners, cut with drone footage of a finished roof. It sends people to a new site I built with a free-estimate form right under the headline.</p>
+          <ul class="specs"><li>Roofing · Siding</li><li>MA · NH · RI</li><li>9:16 · 25 sec</li><li>Drone + owner</li><li>4.9★ on Google</li></ul>
+          <a class="act" href="https://safehomeroofs.com" target="_blank" rel="noopener">Visit site ↗</a>
         </article>
-        <article class="job">
-          <a class="job-media shot" href="https://imperialconstruction.org" target="_blank" rel="noopener" aria-label="Open imperialconstruction.org in a new tab">
-            <div class="browser">
-              <div class="browser-bar"><i></i><i></i><i></i><span>imperialconstruction.org</span></div>
-              <img src="imperial.jpg" alt="Imperial Construction &amp; Carpentry homepage with a roofing crew at work and a free quote form" loading="lazy">
-            </div>
-            <span class="job-tag">Website</span>
-          </a>
-          <div class="job-body">
-            <h3>Imperial Construction &amp; Carpentry</h3>
-            <p>Designed in Figma and coded from scratch. Crew-at-work hero, a quote form right on the first screen, and every lead emailed straight to the owner.</p>
-            <ul class="job-specs"><li>Roofing · Siding</li><li>Massachusetts</li><li>Live site ↗</li></ul>
-          </div>
+        <article class="item" data-i="2" data-kind="Website" data-size="1400x690" data-url="https://imperialconstruction.org">
+          <div class="media"><a href="https://imperialconstruction.org" target="_blank" rel="noopener"><img src="imperial.jpg" alt="Imperial Construction &amp; Carpentry homepage" loading="lazy" width="1400" height="690"></a></div>
+          <p class="kind">Website</p><h3>Imperial Construction &amp; Carpentry</h3><p class="desc">Designed in Figma and coded from scratch. Crew-at-work hero, a quote form right on the first screen, and every lead emailed straight to the owner.</p>
+          <ul class="specs"><li>Roofing · Siding</li><li>Massachusetts</li></ul>
+          <a class="act" href="https://imperialconstruction.org" target="_blank" rel="noopener">Visit site ↗</a>
         </article>
-        <article class="job">
-          <a class="job-media shot green" href="https://kellysconstructioncorp.com" target="_blank" rel="noopener" aria-label="Open kellysconstructioncorp.com in a new tab">
-            <div class="browser">
-              <div class="browser-bar"><i></i><i></i><i></i><span>kellysconstructioncorp.com</span></div>
-              <img src="kellys-site.jpg" alt="Kelly's Construction homepage with their branded truck and a free estimate form" loading="lazy">
-            </div>
-            <span class="job-tag">Website + care</span>
-          </a>
-          <div class="job-body">
-            <h3>Kelly's Construction Corp</h3>
-            <p>Their branded truck front and center, certifications up top, and a full estimate form with financing called out. I also run their domain and company email every month.</p>
-            <ul class="job-specs"><li>Roofing · Siding</li><li>MA · RI</li><li>Monthly care</li><li>Live site ↗</li></ul>
-          </div>
+        <article class="item" data-i="3" data-kind="Website + care" data-size="1400x732" data-url="https://kellysconstructioncorp.com">
+          <div class="media"><a href="https://kellysconstructioncorp.com" target="_blank" rel="noopener"><img src="kellys-site.jpg" alt="Kelly&#x27;s Construction Corp homepage" loading="lazy" width="1400" height="732"></a></div>
+          <p class="kind">Website + care</p><h3>Kelly&#x27;s Construction Corp</h3><p class="desc">Their branded truck front and center, certifications up top, and a full estimate form with financing called out. I also run their domain and company email every month.</p>
+          <ul class="specs"><li>Roofing · Siding</li><li>MA · RI</li><li>Monthly care</li></ul>
+          <a class="act" href="https://kellysconstructioncorp.com" target="_blank" rel="noopener">Visit site ↗</a>
         </article>
-      </div>
     </div>
   </section>
 
-  <section class="band sec" id="system">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><p class="label">How it works</p><h2>From a day of filming to booked estimates.</h2></div>
-        <p>Most agencies only run the ads. We set up every step, because a lead nobody calls back is money lost.</p>
-      </div>
-      <div class="steps">
-        <div class="step"><div class="num">1</div><h3>We film</h3><p>One visit to a live job. Drone, crew at work, and you explaining why homeowners pick you.</p></div>
-        <div class="step"><div class="num">2</div><h3>We launch</h3><p>Facebook and Instagram ads with a clear offer, aimed at homeowners in the towns you actually serve.</p></div>
-        <div class="step"><div class="num">3</div><h3>You get a text</h3><p>Every lead lands on your phone in seconds with their name, number and what they need.</p></div>
-        <div class="step"><div class="num">4</div><h3>You book it</h3><p>Call back fast, book the estimate. We report your cost per lead and per booked job every month.</p></div>
-      </div>
+  <section class="how" id="system" aria-label="How it works">
+    <div class="how-head"><h2>From a day of filming to booked estimates.</h2></div>
+    <div class="how-track">
+      <div class="how-sticky"><div class="how-panel">
+        <canvas aria-hidden="true"></canvas>
+        <div class="how-center" data-size>
+          <div class="how-count" aria-hidden="true"><span>1 / 4</span><span>2 / 4</span><span>3 / 4</span><span>4 / 4</span></div>
+          <ol class="how-texts"><li class="how-text"><h3>1. We film</h3><p>One visit to a live job. Drone, crew at work, and you explaining why homeowners pick you.</p></li><li class="how-text"><h3>2. We launch</h3><p>Facebook and Instagram ads with a clear offer, aimed at homeowners in the towns you actually serve.</p></li><li class="how-text"><h3>3. You get a text</h3><p>Every lead lands on your phone in seconds with their name, number and what they need.</p></li><li class="how-text"><h3>4. You book it</h3><p>Call back fast, book the estimate. We report your cost per lead and per booked job every month.</p></li></ol>
+        </div>
+        <p class="how-aside">Most agencies only run the ads. We set up every step, because a lead nobody calls back is money lost.</p>
+      </div></div>
     </div>
   </section>
 
   <section class="sec" id="packages">
     <div class="wrap">
       <div class="sec-head">
-        <div><p class="label">Packages</p><h2>Pick where you're starting.</h2></div>
+        <div><h2>Pick where you're starting.</h2></div>
         <p>Every package is month to month after setup. We'll go over pricing on the call based on your trade and area.</p>
       </div>
       <div class="pkgs">
@@ -406,7 +428,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   <section class="sec" id="book" style="padding-top:0">
     <div class="wrap contact-grid">
       <div>
-        <p class="label">Book a call</p>
         <h2>Let's fill your schedule.</h2>
         <p>Tell me a little about your company. I'll personally reach out to set up a 15-minute call, no pitch deck required.</p>
         <ul class="expect">
@@ -417,7 +438,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       </div>
 
       <div class="ticket">
-        <div class="ticket-head"><span class="label">Project inquiry</span><span class="label" id="ticketNo">No. BPV-</span></div>
+        <div class="ticket-head"><span class="label">Project inquiry</span></div>
         <form id="inquiry" novalidate>
           <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required placeholder="Manny Lopez"></div>
           <div class="field"><label for="f-company">Company</label><input id="f-company" name="company" autocomplete="organization" required placeholder="Lopez Roofing LLC"></div>
@@ -426,7 +447,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
           <div class="field"><label for="f-trade">Trade</label>
             <select id="f-trade" name="trade"><option>Roofing</option><option>Siding</option><option>Gutters</option><option>Restoration</option><option>Carpentry / remodeling</option><option>Other</option></select></div>
           <div class="field"><label for="f-area">Where you work</label><input id="f-area" name="area" placeholder="Hartford County, CT"></div>
-          <div class="field full"><span style="font-size:13px;font-weight:700">What do you need?</span>
+          <div class="field full"><span style="font-size:14px;font-weight:500">What do you need?</span>
             <div class="chips" role="group" aria-label="What do you need">
               <input type="checkbox" id="c-ads" name="need" value="Meta ads" checked><label for="c-ads">More leads (ads)</label>
               <input type="checkbox" id="c-video" name="need" value="Video"><label for="c-video">Video</label>
@@ -450,40 +471,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 <script>
 (function(){
   document.getElementById('yr').textContent = new Date().getFullYear();
-  document.getElementById('ticketNo').textContent = 'No. BPV-' + String(Math.floor(1000 + Math.random()*9000));
-
-  // Hover-to-play: set data-video="clip.mp4" on any .job-media to enable.
-  document.querySelectorAll('.job-media').forEach(function(m){
-    var src = m.getAttribute('data-video'); if(!src) return;
-    var v = document.createElement('video');
-    v.src = src; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'metadata';
-    m.prepend(v);
-    m.addEventListener('mouseenter', function(){ v.play().catch(function(){}); });
-    m.addEventListener('mouseleave', function(){ v.pause(); });
-  });
-
-  // Featured ads: play muted while on screen; sound button turns audio on (only one at a time).
-  var vids = Array.prototype.slice.call(document.querySelectorAll('.ad-video'));
-  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function setSound(v, on){
-    v.muted = !on;
-    var b = v.parentElement.querySelector('.sound');
-    b.setAttribute('aria-pressed', String(on)); b.textContent = on ? 'Sound on' : 'Sound off';
-  }
-  if('IntersectionObserver' in window && !calm){
-    var io = new IntersectionObserver(function(es){ es.forEach(function(e){
-      if(e.isIntersecting) e.target.play().catch(function(){}); else e.target.pause();
-    }); }, {threshold:.4});
-    vids.forEach(function(v){ io.observe(v); });
-  }
-  vids.forEach(function(v){
-    v.parentElement.querySelector('.sound').addEventListener('click', function(){
-      var on = v.muted;
-      vids.forEach(function(o){ if(o !== v) setSound(o, false); });
-      setSound(v, on);
-      if(on) v.play().catch(function(){});
-    });
-  });
 
   // Package buttons pre-select the matching need.
   var map = {'Website':'c-site','Lead System':'c-ads','Video':'c-video'};
@@ -509,5 +496,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 })();
 </script>
 
+<script src="js/gsap.min.js" defer></script>
+<script src="js/ScrollTrigger.min.js" defer></script>
+<script src="js/SplitText.min.js" defer></script>
+<script src="js/lenis.min.js" defer></script>
+<script src="js/hero.js" defer></script>
+<script type="module" src="js/work.js"></script>
+<script src="js/how.js" defer></script>
 </body>
 </html>
